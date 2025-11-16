@@ -1,0 +1,48 @@
+﻿<Window x:Class="CarRental.BackOffice.ClientFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:CarRental.BackOffice"
+        mc:Ignorable="d"
+        Title="ClientFormWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Text="Nom complet :" Grid.Row="0" Grid.Column="0" Margin="0 0 10 5" VerticalAlignment="Center"/>
+        <TextBox x:Name="FullNameTextBox" Grid.Row="0" Grid.Column="1" Margin="0 0 0 5"/>
+
+        <TextBlock Text="Email :" Grid.Row="1" Grid.Column="0" Margin="0 0 10 5" VerticalAlignment="Center"/>
+        <TextBox x:Name="EmailTextBox" Grid.Row="1" Grid.Column="1" Margin="0 0 0 5"/>
+
+        <TextBlock Text="Téléphone :" Grid.Row="2" Grid.Column="0" Margin="0 0 10 5" VerticalAlignment="Center"/>
+        <TextBox x:Name="PhoneTextBox" Grid.Row="2" Grid.Column="1" Margin="0 0 0 5"/>
+
+        <TextBlock Text="Adresse :" Grid.Row="3" Grid.Column="0" Margin="0 0 10 5" VerticalAlignment="Center"/>
+        <TextBox x:Name="AddressTextBox" Grid.Row="3" Grid.Column="1" Margin="0 0 0 5"/>
+
+        <TextBlock Text="CIN / Passeport :" Grid.Row="4" Grid.Column="0" Margin="0 0 10 5" VerticalAlignment="Center"/>
+        <TextBox x:Name="CinTextBox" Grid.Row="4" Grid.Column="1" Margin="0 0 0 5"/>
+
+        <TextBlock Text="Permis :" Grid.Row="5" Grid.Column="0" Margin="0 0 10 5" VerticalAlignment="Center"/>
+        <TextBox x:Name="LicenseTextBox" Grid.Row="5" Grid.Column="1" Margin="0 0 0 5"/>
+
+        <StackPanel Grid.Row="6" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0 10 0 0">
+            <Button Content="Enregistrer" Width="100" Margin="0 0 10 0" Click="SaveButton_Click"/>
+            <Button Content="Annuler" Width="100" Click="CancelButton_Click"/>
+        </StackPanel>
+    </Grid>
+
+</Window>
