@@ -1,9 +1,135 @@
 ﻿<Window x:Class="CarRental.BackOffice.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="CarRental BackOffice" Height="450" Width="800">
-    <Grid>
-        <Frame x:Name="MainFrame"
-               NavigationUIVisibility="Hidden" />
+        Title="CarRental BackOffice"
+        Height="550"
+        Width="950"
+        WindowStartupLocation="CenterScreen"
+        Background="#0F172A">
+
+    <Window.Resources>
+
+        <!-- Style des boutons du menu du haut -->
+        <Style x:Key="TopMenuButtonStyle" TargetType="Button">
+            <Setter Property="Margin" Value="6,0"/>
+            <Setter Property="Padding" Value="14,6"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                CornerRadius="18"
+                                Background="{TemplateBinding Background}"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#1F2937"/>
+                                <Setter Property="Foreground" Value="#FACC15"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="border" Property="Background" Value="#111827"/>
+                                <Setter Property="Foreground" Value="#FBBF24"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Foreground" Value="#6B7280"/>
+                                <Setter TargetName="border" Property="Background" Value="#111827"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid Margin="16">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="60"/>
+            <!-- Top bar -->
+            <RowDefinition Height="*"/>
+            <!-- Content -->
+        </Grid.RowDefinitions>
+
+        <!-- 🧭 BARRE DU HAUT -->
+        <Border Grid.Row="0"
+                CornerRadius="18"
+                Background="#111827"
+                Padding="16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Titre / Branding -->
+                <StackPanel Orientation="Vertical">
+                    <TextBlock Text="CarRental - Back Office"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Foreground="#F9FAFB"/>
+                    <TextBlock Text="Gestion des locations, véhicules et clients"
+                               FontSize="11"
+                               Foreground="#9CA3AF"/>
+                </StackPanel>
+
+                <!-- Menu de navigation -->
+                <StackPanel Grid.Column="1"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center">
+                    <Button Content="Clients"
+                            Style="{StaticResource TopMenuButtonStyle}"
+                            Click="ClientsButton_Click"/>
+
+                    <Button Content="Types de véhicules"
+                            Style="{StaticResource TopMenuButtonStyle}"
+                            Click="VehicleTypesButton_Click"/>
+
+                    <Button Content="Véhicules"
+                            Style="{StaticResource TopMenuButtonStyle}"
+                            Click="VehiclesButton_Click"/>
+
+                    <Button Content="Locations"
+                            Style="{StaticResource TopMenuButtonStyle}"
+                            Click="RentalsButton_Click"/>
+
+                    <Button Content="Paiements"
+                            Style="{StaticResource TopMenuButtonStyle}"
+                            Click="PaymentsButton_Click"/>
+
+                    <Button Content="Dashboard"
+                            Style="{StaticResource TopMenuButtonStyle}"
+                            Click="DashboardButton_Click"/>
+                    <Button Content="Déconnexion"
+                            Style="{StaticResource TopMenuButtonStyle}"
+                            Click="LogoutButton_Click"/>
+
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 🧾 CONTENU PRINCIPAL (PAGES) -->
+        <Border Grid.Row="1"
+                Margin="0,12,0,0"
+                Background="#111827"
+                CornerRadius="18"
+                Padding="16">
+            <Frame x:Name="MainFrame"
+                   Background="#0B1120"
+                   NavigationUIVisibility="Hidden"/>
+        </Border>
+
     </Grid>
 </Window>

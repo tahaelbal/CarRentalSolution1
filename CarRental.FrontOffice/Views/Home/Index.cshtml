@@ -1,8 +1,79 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Accueil";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- HERO VIDEO SIMPLE -->
+<div class="position-relative mb-5 rounded-4 overflow-hidden shadow"
+     style="height: 60vh; min-height: 420px;">
+
+    <video autoplay muted loop playsinline
+           class="position-absolute top-50 start-50 translate-middle"
+           style="min-width:100%; min-height:100%; width:auto; height:auto; object-fit:cover;">
+        <source src="~/videos/header.mp4" type="video/mp4">
+    </video>
+
+    <!-- Overlay -->
+    <div class="position-absolute top-0 start-0 w-100 h-100"
+         style="background: rgba(0,0,0,0.55);"></div>
+
+    <!-- Content -->
+    <div class="container position-relative h-100 d-flex align-items-center">
+        <div class="text-white" style="max-width: 700px;">
+            <span class="badge bg-light text-dark rounded-pill px-3 py-2 mb-3">
+                🚘 Location rapide • Simple • Sécurisé
+            </span>
+
+            <h1 class="fw-bold display-5 mb-3">CarRental</h1>
+
+            <p class="lead text-white-50 mb-4">
+                Trouvez la voiture idéale et réservez en quelques clics.
+            </p>
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a asp-controller="Vehicles" asp-action="Index"
+                   class="btn btn-primary btn-lg px-4 shadow">
+                    🚗 Voir les véhicules
+                </a>
+
+                @* <a asp-controller="Reservations" asp-action="MesLocations"
+                   class="btn btn-outline-light btn-lg px-4">
+                    📄 Mes locations *@
+                </a>
+            </div>
+        </div>
+    </div>
 </div>
+
+<!-- SECTION INFOS SIMPLE -->
+<div class="container mb-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold">✅ Disponibilité</h5>
+                    <p class="text-muted mb-0">Vérifiez rapidement les voitures disponibles.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold">💳 Paiement</h5>
+                    <p class="text-muted mb-0">Paiement simple et sécurisé.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold">📄 Suivi</h5>
+                    <p class="text-muted mb-0">Consultez vos locations facilement.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+                    CarRental FrontOffice

@@ -1,0 +1,60 @@
+﻿@using CarRental.Domain
+@model Rental
+
+@{
+    ViewData["Title"] = "Paiement de la location";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-3">Paiement de la location</h2>
+
+    @if (TempData["error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["error"]</div>
+    }
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Véhicule</h5>
+            <p class="mb-1">
+                <strong>@Model.Vehicle?.Brand @Model.Vehicle?.Model</strong>
+            </p>
+            <p class="mb-1">
+                Du : <strong>@Model.StartDate.ToShortDateString()</strong>
+                &nbsp; au : <strong>@Model.EndDate.ToShortDateString()</strong>
+            </p>
+            <p class="mb-0">
+                Montant total : <strong>@Model.TotalAmount.ToString("0.00") dh</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-body">
+
+            <h5 class="card-title mb-3">Informations de paiement</h5>
+
+            <form asp-action="Payer" asp-controller="Payments" method="post">
+
+                <input type="hidden" name="RentalId" value="@Model.RentalId" />
+
+                <div class="mb-3">
+                    <label class="form-label">Méthode de paiement</label>
+                    <select name="Method" class="form-select" required>
+                        <option value="">-- Choisir --</option>
+                        <option>Cash</option>
+                        <option>Carte bancaire</option>
+                        <option>Virement</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-success w-100">
+                    Confirmer le paiement
+                </button>
+            </form>
+
+        </div>
+    </div>
+
+</div>

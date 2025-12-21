@@ -1,0 +1,258 @@
+﻿<Window x:Class="CarRental.BackOffice.VehicleFormWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Véhicule"
+        Height="430"
+        Width="600"
+        WindowStartupLocation="CenterOwner"
+        Background="#0F172A">
+
+    <Window.Resources>
+
+        <!-- Label -->
+        <Style x:Key="LabelTextStyle" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="0 0 0 6"/>
+        </Style>
+
+        <!-- TextBox -->
+        <Style x:Key="InputTextBoxStyle" TargetType="TextBox">
+            <Setter Property="Foreground" Value="#F3F4F6"/>
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Padding" Value="6"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0 0 0 10"/>
+        </Style>
+
+        <!-- ComboBox -->
+        <Style x:Key="InputComboBoxStyle" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="#F3F4F6"/>
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Padding" Value="4"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Margin" Value="0 0 0 10"/>
+        </Style>
+
+        <!-- Bouton principal -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="8 5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0 0 10 0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#1E40AF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Bouton secondaire -->
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#475569"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="8 5"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0 0 10 0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#334155"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Bouton pour choisir l'image -->
+        <Style x:Key="ImageButton" TargetType="Button" BasedOn="{StaticResource SecondaryButton}">
+            <Setter Property="Width" Value="140"/>
+        </Style>
+
+    </Window.Resources>
+
+    <!-- 🔽 SCROLL ICI -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <Border Margin="18"
+                Padding="18"
+                CornerRadius="12"
+                Background="#1E293B"
+                BorderBrush="#334155"
+                BorderThickness="1">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- titre -->
+                    <RowDefinition Height="*"/>
+                    <!-- formulaire -->
+                    <RowDefinition Height="Auto"/>
+                    <!-- boutons -->
+                </Grid.RowDefinitions>
+
+                <!-- TITRE -->
+                <TextBlock Text="Informations véhicule"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Foreground="#FACC15"
+                           Margin="0 0 0 16"/>
+
+                <!-- FORMULAIRE -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="160"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <!-- marque -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- modèle -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- année -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- immatriculation -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- prix -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- statut -->
+                        <RowDefinition Height="Auto"/>
+                        <!-- image -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Marque -->
+                    <TextBlock Text="Marque :"
+                               Grid.Row="0" Grid.Column="0"
+                               Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="BrandTextBox"
+                             Grid.Row="0" Grid.Column="1"
+                             Style="{StaticResource InputTextBoxStyle}"/>
+
+                    <!-- Modèle -->
+                    <TextBlock Text="Modèle :"
+                               Grid.Row="1" Grid.Column="0"
+                               Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="ModelTextBox"
+                             Grid.Row="1" Grid.Column="1"
+                             Style="{StaticResource InputTextBoxStyle}"/>
+
+                    <!-- Année -->
+                    <TextBlock Text="Année :"
+                               Grid.Row="2" Grid.Column="0"
+                               Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="YearTextBox"
+                             Grid.Row="2" Grid.Column="1"
+                             Style="{StaticResource InputTextBoxStyle}"/>
+
+                    <!-- Immatriculation -->
+                    <TextBlock Text="Immatriculation :"
+                               Grid.Row="3" Grid.Column="0"
+                               Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="RegistrationTextBox"
+                             Grid.Row="3" Grid.Column="1"
+                             Style="{StaticResource InputTextBoxStyle}"/>
+
+                    <!-- Prix / jour -->
+                    <TextBlock Text="Prix / jour :"
+                               Grid.Row="4" Grid.Column="0"
+                               Style="{StaticResource LabelTextStyle}"/>
+                    <TextBox x:Name="DailyPriceTextBox"
+                             Grid.Row="4" Grid.Column="1"
+                             Style="{StaticResource InputTextBoxStyle}"/>
+
+                    <!-- Statut -->
+                    <TextBlock Text="Statut :"
+                               Grid.Row="5" Grid.Column="0"
+                               Style="{StaticResource LabelTextStyle}"/>
+                    <ComboBox x:Name="StatusComboBox"
+                              Grid.Row="5" Grid.Column="1"
+                              Style="{StaticResource InputComboBoxStyle}">
+                        <ComboBoxItem Content="Disponible" IsSelected="True"/>
+                        <ComboBoxItem Content="Louée"/>
+                        <ComboBoxItem Content="Maintenance"/>
+                    </ComboBox>
+
+                    <!-- Image -->
+                    <TextBlock Text="Image :"
+                               Grid.Row="6" Grid.Column="0"
+                               Style="{StaticResource LabelTextStyle}"
+                               VerticalAlignment="Top"/>
+
+                    <StackPanel Grid.Row="6"
+                                Grid.Column="1"
+                                Orientation="Horizontal"
+                                VerticalAlignment="Top"
+                                Margin="0 0 0 10">
+                        <Button Content="Choisir image..."
+                                Style="{StaticResource ImageButton}"
+                                Click="ChooseImageButton_Click"/>
+
+                        <Border BorderBrush="#4B5563"
+                                BorderThickness="1"
+                                Margin="12 0 0 0"
+                                CornerRadius="6"
+                                Background="#020617">
+                            <Image x:Name="VehicleImage"
+                                   Width="150"
+                                   Height="100"
+                                   Stretch="UniformToFill"
+                                   Margin="4"/>
+                        </Border>
+                    </StackPanel>
+
+                </Grid>
+
+                <!-- BOUTONS -->
+                <StackPanel Grid.Row="2"
+                            Orientation="Horizontal"
+                            HorizontalAlignment="Right"
+                            Margin="0 18 0 0">
+                    <Button Content="Enregistrer"
+                            Style="{StaticResource PrimaryButton}"
+                            Click="SaveButton_Click"/>
+                    <Button Content="Annuler"
+                            Style="{StaticResource SecondaryButton}"
+                            Click="CancelButton_Click"/>
+                </StackPanel>
+
+            </Grid>
+        </Border>
+    </ScrollViewer>
+
+</Window>

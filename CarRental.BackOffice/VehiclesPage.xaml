@@ -1,0 +1,175 @@
+﻿<Page x:Class="CarRental.BackOffice.VehiclesPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:local="clr-namespace:CarRental.BackOffice"
+      Title="Véhicules"
+      Background="#0F172A">
+
+    <Page.Resources>
+
+        <!-- Converter existant -->
+        <local:ImagePathToBitmapConverter x:Key="ImagePathConverter" />
+
+        <!-- Boutons actions -->
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="8 4"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Width" Value="110"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Margin" Value="0 0 10 0"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                CornerRadius="6"
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Background" Value="#1E40AF"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- DataGrid sombre -->
+        <Style TargetType="DataGrid">
+            <Setter Property="Background" Value="#1E293B"/>
+            <Setter Property="Foreground" Value="#E5E7EB"/>
+            <Setter Property="RowBackground" Value="#1E293B"/>
+            <Setter Property="AlternatingRowBackground" Value="#243447"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#334155"/>
+            <Setter Property="VerticalGridLinesBrush" Value="#334155"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="RowHeight" Value="34"/>
+        </Style>
+
+        <!-- Header des colonnes -->
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#111827"/>
+            <Setter Property="Foreground" Value="#FACC15"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="BorderBrush" Value="#334155"/>
+        </Style>
+
+    </Page.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- BARRE D'ACTIONS -->
+        <Border Grid.Row="0"
+                Background="#1E293B"
+                CornerRadius="10"
+                Padding="12"
+                BorderBrush="#334155"
+                BorderThickness="1"
+                Margin="0 0 0 12">
+
+            <StackPanel Orientation="Horizontal">
+
+                <Button Content="Ajouter"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="AddVehicle_Click"/>
+
+                <Button Content="Modifier"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="EditVehicle_Click"/>
+
+                <Button Content="Supprimer"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="DeleteVehicle_Click"/>
+
+            </StackPanel>
+        </Border>
+
+        <!-- TABLEAU DES VÉHICULES -->
+        <Border Grid.Row="1"
+                Background="#1E293B"
+                CornerRadius="10"
+                Padding="10"
+                BorderBrush="#334155"
+                BorderThickness="1">
+
+            <DataGrid x:Name="VehiclesDataGrid"
+                      AutoGenerateColumns="False"
+                      IsReadOnly="True"
+                      MouseDoubleClick="VehiclesDataGrid_MouseDoubleClick">
+
+                <DataGrid.Columns>
+
+                    <DataGridTextColumn Header="VehicleId"
+                        Binding="{Binding VehicleId}"
+                        Width="60"/>
+
+                    <DataGridTextColumn Header="VehicleTypeId"
+                        Binding="{Binding VehicleTypeId}"
+                        Width="80"/>
+
+                    <DataGridTextColumn Header="VehicleType"
+                        Binding="{Binding VehicleType.Name}"
+                        Width="160"/>
+
+                    <DataGridTextColumn Header="Brand"
+                        Binding="{Binding Brand}"
+                        Width="100"/>
+
+                    <DataGridTextColumn Header="Model"
+                        Binding="{Binding Model}"
+                        Width="100"/>
+
+                    <DataGridTextColumn Header="Year"
+                        Binding="{Binding Year}"
+                        Width="60"/>
+
+                    <DataGridTextColumn Header="RegistrationNumber"
+                        Binding="{Binding RegistrationNumber}"
+                        Width="120"/>
+
+                    <DataGridTextColumn Header="DailyPrice"
+                        Binding="{Binding DailyPrice}"
+                        Width="80"/>
+
+                    <DataGridTextColumn Header="Status"
+                        Binding="{Binding Status}"
+                        Width="80"/>
+
+                    <!-- Miniature -->
+                    <DataGridTemplateColumn Header="Photo" Width="140">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Image Width="120"
+                       Height="70"
+                       Stretch="UniformToFill"
+                       Source="{Binding ImagePath, Converter={StaticResource ImagePathConverter}}"/>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+
+                </DataGrid.Columns>
+
+            </DataGrid>
+
+        </Border>
+
+    </Grid>
+</Page>

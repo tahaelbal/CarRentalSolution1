@@ -6,16 +6,15 @@ namespace CarRental.BackOffice
 {
     public partial class ClientFormWindow : Window
     {
-        private int? _clientId; // null = nouveau client
+        private int? _clientId;
 
-        // Constructeur pour "Ajouter"
+        // les Constructeurs
         public ClientFormWindow()
         {
             InitializeComponent();
             Title = "Ajouter un client";
         }
 
-        // Constructeur pour "Modifier"
         public ClientFormWindow(Client client) : this()
         {
             Title = "Modifier un client";
@@ -44,13 +43,13 @@ namespace CarRental.BackOffice
 
             if (_clientId == null)
             {
-                // Nouveau client
+                
                 client = new Client();
                 context.Clients.Add(client);
             }
             else
             {
-                // Edition
+              
                 client = context.Clients.Find(_clientId);
                 if (client == null)
                 {
@@ -68,7 +67,7 @@ namespace CarRental.BackOffice
 
             context.SaveChanges();
 
-            DialogResult = true; // signaler que tout s'est bien passé
+            DialogResult = true; 
             Close();
         }
 

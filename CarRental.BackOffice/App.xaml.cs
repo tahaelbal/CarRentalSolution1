@@ -9,6 +9,16 @@ namespace CarRental.BackOffice
     /// </summary>
     public partial class App : Application
     {
+        protected override void OnStartup(StartupEventArgs e)
+        {
+            base.OnStartup(e);
+        }
+
+        protected override void OnExit(ExitEventArgs e)
+        {
+            // S'assurer que toutes les ressources sont libérées
+            base.OnExit(e);
+        }
     }
 
 }

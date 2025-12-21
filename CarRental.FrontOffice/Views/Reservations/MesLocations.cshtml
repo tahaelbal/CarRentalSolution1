@@ -1,0 +1,104 @@
+﻿@model IEnumerable<CarRental.Domain.Rental>
+
+@{
+    ViewData["Title"] = "Mes locations";
+}
+
+<div class="container mt-5">
+
+    <!-- Titre -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">📄 Mes locations</h2>
+    </div>
+
+    <!-- Message succès -->
+    @if (TempData["success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @TempData["success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    }
+
+    @if (Model != null && Model.Any())
+    {
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-0">
+
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light text-uppercase small">
+                        <tr>
+                            <th>Client</th>
+                            <th>Véhicule</th>
+                            <th>Du</th>
+                            <th>Au</th>
+                            <th>Montant</th>
+                            <th>Statut</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        @foreach (var r in Model)
+                        {
+                            var statusClass = r.Status switch
+                            {
+                                "Payée" => "badge bg-success",
+                                "Annulée" => "badge bg-danger",
+                                _ => "badge bg-warning text-dark"
+                            };
+
+                            <tr>
+                                <td class="fw-semibold">@r.Client?.FullName</td>
+                                <td>@r.Vehicle?.Brand @r.Vehicle?.Model</td>
+                                <td>@r.StartDate.ToString("dd/MM/yyyy")</td>
+                                <td>@r.EndDate.ToString("dd/MM/yyyy")</td>
+                                <td class="fw-bold text-primary">
+                                    @r.TotalAmount.ToString("0.00") dh
+                                </td>
+                                <td>
+                                    <span class="@statusClass">@r.Status</span>
+                                </td>
+
+                                <td class="text-center">
+
+                                    @if (r.Status != "Annulée" && r.Status != "Payée")
+                                    {
+                                        <a asp-controller="Payments"
+                                           asp-action="Payer"
+                                           asp-route-id="@r.RentalId"
+                                           class="btn btn-sm btn-outline-primary me-1">
+                                            💳 Payer
+                                        </a>
+                                    }
+
+                                    <form asp-action="Supprimer"
+                                          asp-controller="Reservations"
+                                          method="post"
+                                          class="d-inline"
+                                          onsubmit="return confirm('Annuler cette location ?');">
+                                        <input type="hidden" name="id" value="@r.RentalId" />
+                                        <button type="submit"
+                                                class="btn btn-sm btn-outline-danger">
+                                            ❌ Annuler
+                                        </button>
+                                    </form>
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info shadow-sm mt-4 text-center">
+            <i class="bi bi-info-circle me-2"></i>
+            Vous n'avez aucune location pour le moment.
+        </div>
+    }
+</div>

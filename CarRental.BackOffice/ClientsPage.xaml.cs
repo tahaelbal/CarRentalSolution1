@@ -1,8 +1,15 @@
 ﻿using CarRental.Data;
 using CarRental.Domain;
+using Microsoft.Win32;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Media;
+using System.Xml.Linq;
+
+
+
+
 
 namespace CarRental.BackOffice
 {
@@ -85,5 +92,8 @@ namespace CarRental.BackOffice
 
             LoadClients();
         }
+       
+        
+
     }
 }
